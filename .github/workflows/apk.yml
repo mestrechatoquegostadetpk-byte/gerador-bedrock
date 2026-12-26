@@ -8,10 +8,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Descompactar o zip do projeto
+      - name: Descompactar o zip mais novo do projeto
         run: |
+          Z=$(ls *.zip | LC_ALL=C sort | tail -1)
+          echo "Usando $Z"
           mkdir -p /tmp/p
-          for z in *.zip; do unzip -q -o "$z" -d /tmp/p; done
+          unzip -q -o "$Z" -d /tmp/p
           cp -a /tmp/p/*/. .
           ls
       - uses: actions/setup-python@v5
@@ -23,10 +25,12 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Descompactar o zip do projeto
+      - name: Descompactar o zip mais novo do projeto
         run: |
+          Z=$(ls *.zip | LC_ALL=C sort | tail -1)
+          echo "Usando $Z"
           mkdir -p /tmp/p
-          for z in *.zip; do unzip -q -o "$z" -d /tmp/p; done
+          unzip -q -o "$Z" -d /tmp/p
           cp -a /tmp/p/*/. .
           ls
       - name: Construir APK (Buildozer)
