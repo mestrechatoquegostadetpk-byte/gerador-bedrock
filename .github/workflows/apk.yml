@@ -1,0 +1,37 @@
+name: Construir APK
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descompactar projeto.zip (se existir)
+        run: |
+          if [ -f projeto.zip ]; then unzip -q -o projeto.zip -d projeto && cp -r projeto/*/. . 2>/dev/null || cp -r projeto/. .; fi
+          ls
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install numpy
+      - run: python tests/test_ldb.py && python tests/test_pipeline.py
+  apk:
+    needs: testes
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Descompactar projeto.zip (se existir)
+        run: |
+          if [ -f projeto.zip ]; then unzip -q -o projeto.zip -d projeto && cp -r projeto/*/. . 2>/dev/null || cp -r projeto/. .; fi
+          ls
+      - name: Construir APK (Buildozer)
+        uses: ArtemSBulgakov/buildozer-action@v1
+        id: buildozer
+        with:
+          command: buildozer android debug
+          buildozer_version: stable
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gerador-bedrock-apk
+          path: ${{ steps.buildozer.outputs.filename }}
