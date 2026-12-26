@@ -8,9 +8,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Descompactar projeto.zip (se existir)
+      - name: Descompactar o zip do projeto
         run: |
-          if [ -f projeto.zip ]; then unzip -q -o projeto.zip -d projeto && cp -r projeto/*/. . 2>/dev/null || cp -r projeto/. .; fi
+          mkdir -p /tmp/p
+          for z in *.zip; do unzip -q -o "$z" -d /tmp/p; done
+          cp -a /tmp/p/*/. .
           ls
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
@@ -21,9 +23,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Descompactar projeto.zip (se existir)
+      - name: Descompactar o zip do projeto
         run: |
-          if [ -f projeto.zip ]; then unzip -q -o projeto.zip -d projeto && cp -r projeto/*/. . 2>/dev/null || cp -r projeto/. .; fi
+          mkdir -p /tmp/p
+          for z in *.zip; do unzip -q -o "$z" -d /tmp/p; done
+          cp -a /tmp/p/*/. .
           ls
       - name: Construir APK (Buildozer)
         uses: ArtemSBulgakov/buildozer-action@v1
