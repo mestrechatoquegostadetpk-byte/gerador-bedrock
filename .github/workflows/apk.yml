@@ -21,6 +21,7 @@ jobs:
         with: {python-version: "3.12"}
       - run: pip install numpy
       - run: python tests/test_ldb.py && python tests/test_pipeline.py
+      - run: node tests/test_ui.js
 
   apk:
     needs: testes
